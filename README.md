@@ -150,7 +150,7 @@ In case everything is fine, we would not see any output otherwise.
 ```{bash, eval=FALSE}
 uv run python -m doctest secretsanta/main/core.py -v
 # Or run via nox (included in the 'tests' session)
-uv run nox -s tests -- -m doctest secretsanta/main/core.py -v
+uv run --locked nox -s tests -- -m doctest secretsanta/main/core.py -v
 ```
 
 It is possible to run code style checks with [ruff](https://docs.astral.sh/ruff/):
@@ -160,7 +160,7 @@ It is possible to run code style checks with [ruff](https://docs.astral.sh/ruff/
 uv run ruff check
 uv run ruff format --check
 # Or run via nox
-uv run nox -s lint
+uv run --locked nox -s lint
 ```
 
 If all is fine, you will not see any output from `ruff` directly. `nox` will report success.
@@ -174,34 +174,34 @@ Unit tests are kept under `tests`.
 List available Nox sessions:
 
 ```bash
-uv run nox --list
+uv run --locked nox --list
 ```
 
 Run all test sessions (for Python 3.10, 3.11, 3.12, 3.13, 3.14):
 
 ```bash
-uv run nox -s tests
+uv run --locked nox -s tests
 ```
 
 Run tests for a specific Python version:
 
 ```bash
-uv run nox -s tests-3.10
+uv run --locked nox -s tests-3.10
 ```
 
 Run linting session:
 
 ```bash
-uv run nox -s lint
+uv run --locked nox -s lint
 ```
 
 Run all sessions marked as default:
 
 ```bash
-uv run nox
+uv run --locked nox
 ```
 
-Nox handles creating temporary virtual environments for each session, installing the dependency versions pinned in `uv.lock` using `uv`, and running the specified commands. Test coverage is measured using `pytest-cov` (see `.coveragerc` and `pyproject.toml` for configuration).
+Nox handles creating temporary virtual environments for each session, installing the dependency versions pinned in `uv.lock` using `uv`, and running the specified commands. `uv run --locked` stops with an error if `uv.lock` is out of date; without `--locked`, `uv run` updates the file before Nox starts. After you change dependencies in `pyproject.toml`, run `uv lock`. Test coverage is measured using `pytest-cov` (see `.coveragerc` and `pyproject.toml` for configuration).
 
 ### PyCharm file types
 
@@ -318,7 +318,7 @@ see [documentation](https://pythonhosted.org/an_example_pypi_project/sphinx.html
 Use Nox to build the documentation:
 
 ```bash
-uv run nox -s docs
+uv run --locked nox -s docs
 ```
 
 This command runs `sphinx-build` in a dedicated environment managed by Nox.
