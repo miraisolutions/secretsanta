@@ -201,7 +201,7 @@ Run all sessions marked as default:
 uv run nox
 ```
 
-Nox handles creating temporary virtual environments for each session, installing dependencies using `uv`, and running the specified commands. Test coverage is measured using `pytest-cov` (see `.coveragerc` and `pyproject.toml` for configuration).
+Nox handles creating temporary virtual environments for each session, installing the dependency versions pinned in `uv.lock` using `uv`, and running the specified commands. Test coverage is measured using `pytest-cov` (see `.coveragerc` and `pyproject.toml` for configuration).
 
 ### PyCharm file types
 
