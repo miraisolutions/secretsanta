@@ -26,9 +26,9 @@ jobs:
         enable-cache: true
         python-version: ${{ matrix.python-version }}
     - name: Run unit tests
-      run: uv run nox --python ${{ matrix.python-version }} -s tests-${{ matrix.python-version }} # Run the specific test session
+      run: uv run --locked nox --python ${{ matrix.python-version }} -s tests-${{ matrix.python-version }} # Run the specific test session
     - name: Run documentation tests
-      run: uv run nox -s doctest
+      run: uv run --locked nox -s doctest
     
     - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
       with:
@@ -47,8 +47,8 @@ jobs:
     - name: check lock file
       run: uv lock --check
     - name: Lint via nox
-      run: uv run nox -s lint_critical lint_style
+      run: uv run --locked nox -s lint_critical lint_style
       if: always()
     - name: Build docs
-      run: uv run nox -s docs
+      run: uv run --locked nox -s docs
       if: always()

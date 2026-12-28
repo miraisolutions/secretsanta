@@ -2,30 +2,30 @@
 
 ### Testing
 
-- Run all tests: `uv run nox -s tests`
-- Run tests for specific Python version: `uv run nox -s tests-3.10`
+- Run all tests: `uv run --locked nox -s tests`
+- Run tests for specific Python version: `uv run --locked nox -s tests-3.10`
 - Run pytest directly with coverage: `uv run pytest --cov=secretsanta --cov-report term-missing`
 - Run a single test file: `uv run pytest tests/main/test_core.py`
 - Run a specific test: `uv run pytest tests/main/test_core.py::TestSecretSanta::test_secret_santa_init___result_has_helper_rudolph`
-- Run single test via nox: `uv run nox -s tests -- tests/main/test_core.py::TestSecretSanta::test_secret_santa_init___result_has_helper_rudolph`
+- Run single test via nox: `uv run --locked nox -s tests -- tests/main/test_core.py::TestSecretSanta::test_secret_santa_init___result_has_helper_rudolph`
 
 ### Linting & Formatting
 
-- Full lint: `uv run nox -s lint`
+- Full lint: `uv run --locked nox -s lint`
 - Lint directly: `uv run ruff check`
 - Check formatting: `uv run ruff format --check`
 - Auto-format: `uv run ruff format`
 
 ### Type Checking
 
-- Run typecheck via nox: `uv run nox -s typecheck`
+- Run typecheck via nox: `uv run --locked nox -s typecheck`
 - Run mypy directly: `uv run mypy .`
 - Run mypy on specific file: `uv run mypy ./secretsanta/main/core.py`
 
 ### Documentation
 
-- Build docs: `uv run nox -s docs`
-- Run doctests: `uv run nox -s doctest`
+- Build docs: `uv run --locked nox -s docs`
+- Run doctests: `uv run --locked nox -s doctest`
 
 ## Code Style Guidelines
 
